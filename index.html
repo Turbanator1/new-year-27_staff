@@ -1,0 +1,2818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Responsive viewport & encoding -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Happy New Year 2027 — All Staff Members</title>
+
+    <!-- Default baked configuration (automatically updated when downloading ready HTML) -->
+    <script id="ny-default-config" type="application/json">{"envelopeTo":"All Staff Members","to":"Dear All Staff Members","from":"With Warm Wishes & Gratitude, Harpreet Singh","badge":"Team Celebration \u2022 2027","msg":"Wishing every single member of our wonderful staff a bright, healthy, and joyful 2027! Thank you for the teamwork, dedication, support, and positive energy you bring every single day. May this new year bring shared milestones, peace, growth, and countless reasons to smile for you and your families."}</script>
+
+    <style>
+        /* =============================================================
+           1. THEME VARIABLES & RESET (MIDNIGHT AURORA CELEBRATION)
+           ============================================================= */
+        :root {
+            --bg-top: #030712;
+            --bg-mid: #061826;
+            --bg-low: #0a222b;
+            --horizon-glow: #1f1730;
+            --gold-bright: #fff4cf;
+            --gold-main: #f3c969;
+            --teal-bright: #5eead4;
+            --teal-main: #14b8a6;
+            --rose-soft: #fda4af;
+            --violet-soft: #c4b5fd;
+            --card-bg: rgba(7, 19, 32, 0.84);
+            --card-border: rgba(94, 234, 212, 0.28);
+            --text-primary: #f8fafc;
+            --text-muted: #cbd5e1;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+            background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 46%, var(--bg-low) 82%, var(--horizon-glow) 100%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            position: relative;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 78px 16px 86px;
+        }
+
+        /* =============================================================
+           2. AMBIENT AURORA BLOBS & FULL-SCREEN FIREWORKS CANVAS
+           ============================================================= */
+        .aurora-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .aurora-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(68px);
+            opacity: 0.34;
+            animation: auroraDrift 14s ease-in-out infinite alternate;
+        }
+
+        .aurora-blob.one {
+            width: 340px;
+            height: 340px;
+            top: -90px;
+            left: -80px;
+            background: radial-gradient(circle, #0d9488 0%, transparent 72%);
+        }
+
+        .aurora-blob.two {
+            width: 380px;
+            height: 380px;
+            top: 12%;
+            right: -120px;
+            background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
+            animation-delay: -5s;
+        }
+
+        .aurora-blob.three {
+            width: 320px;
+            height: 320px;
+            bottom: -100px;
+            left: 25%;
+            background: radial-gradient(circle, #d97706 0%, transparent 72%);
+            animation-delay: -9s;
+            opacity: 0.24;
+        }
+
+        @keyframes auroraDrift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(34px, 26px) scale(1.16); }
+        }
+
+        #fireworksCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            pointer-events: none; /* Never intercepts clicks or taps */
+            z-index: 1;
+        }
+
+        /* Warm golden glow behind corner Anar fountains */
+        .anar-glow {
+            position: fixed;
+            bottom: -60px;
+            width: 240px;
+            height: 200px;
+            pointer-events: none;
+            z-index: 1;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 204, 102, 0.22) 0%, rgba(45, 212, 191, 0.08) 45%, transparent 72%);
+            filter: blur(10px);
+            animation: glowPulse 2.8s ease-in-out infinite alternate;
+        }
+        .anar-glow.left { left: -60px; }
+        .anar-glow.right { right: -60px; animation-delay: 0.6s; }
+
+        @keyframes glowPulse {
+            0% { transform: scale(0.95); opacity: 0.6; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* =============================================================
+           3. TOP BAR (TEAM BADGE & DEFAULT-ON SOUND TOGGLE)
+           ============================================================= */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: max(14px, env(safe-area-inset-top)) 16px 12px;
+            pointer-events: none;
+        }
+
+        .top-bar > * {
+            pointer-events: auto;
+        }
+
+        .year-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(6, 20, 32, 0.72);
+            border: 1px solid rgba(94, 234, 212, 0.32);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--teal-bright);
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+        }
+
+        .year-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold-main);
+            box-shadow: 0 0 12px var(--gold-main);
+            animation: dotBlink 1.7s ease-in-out infinite;
+        }
+
+        @keyframes dotBlink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.75); }
+        }
+
+        .sound-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 40px;
+            padding: 8px 15px;
+            border-radius: 999px;
+            border: 1px solid rgba(243, 201, 105, 0.38);
+            background: rgba(6, 20, 32, 0.76);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: var(--gold-bright);
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+        }
+
+        .sound-btn:hover {
+            transform: translateY(-1px);
+            border-color: var(--gold-main);
+            background: rgba(12, 34, 52, 0.9);
+            box-shadow: 0 8px 24px rgba(243, 201, 105, 0.2);
+        }
+
+        .sound-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* =============================================================
+           4. MAIN STAGE: INTRO CELEBRATION SPHERE & TEAM BENTO CARD
+           ============================================================= */
+        .stage {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- Intro Celebration View (Brand-New Launch Orb) --- */
+        .intro-wrap {
+            width: 100%;
+            max-width: 460px;
+            text-align: center;
+            transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .stage.is-open .intro-wrap {
+            opacity: 0;
+            transform: scale(1.1);
+            pointer-events: none;
+            position: absolute;
+            visibility: hidden;
+        }
+
+        .intro-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(94, 234, 212, 0.12);
+            border: 1px solid rgba(94, 234, 212, 0.32);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--teal-bright);
+            margin-bottom: 14px;
+        }
+
+        .intro-heading {
+            font-family: Georgia, "Times New Roman", Times, serif;
+            font-size: clamp(1.9rem, 6vw, 2.75rem);
+            font-weight: 700;
+            line-height: 1.16;
+            margin-bottom: 8px;
+            background: linear-gradient(115deg, #fff5d1 0%, #5eead4 38%, #f3c969 72%, #fda4af 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: auroraText 5.6s linear infinite;
+        }
+
+        @keyframes auroraText {
+            0% { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+
+        .intro-sub {
+            font-size: clamp(0.95rem, 3vw, 1.06rem);
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .intro-sub strong {
+            color: var(--gold-bright);
+            font-weight: 700;
+        }
+
+        /* Interactive Glowing Celebration Orb + Spinning Rings */
+        .orb-container {
+            position: relative;
+            width: 214px;
+            height: 214px;
+            margin: 0 auto 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .orb-ring {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .orb-ring.outer {
+            inset: 0;
+            border: 1.5px dashed rgba(94, 234, 212, 0.45);
+            animation: spinSlow 18s linear infinite;
+        }
+
+        .orb-ring.inner {
+            inset: 14px;
+            border: 1.5px solid transparent;
+            border-top-color: rgba(243, 201, 105, 0.85);
+            border-right-color: rgba(253, 164, 175, 0.65);
+            border-bottom-color: rgba(94, 234, 212, 0.6);
+            animation: spinSlowReverse 8s linear infinite;
+        }
+
+        .orb-aura {
+            position: absolute;
+            inset: 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(243, 201, 105, 0.34) 0%, rgba(20, 184, 166, 0.24) 48%, transparent 74%);
+            filter: blur(14px);
+            animation: glowPulse 2.4s ease-in-out infinite alternate;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes spinSlowReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+
+        .launch-orb {
+            position: relative;
+            z-index: 2;
+            width: 158px;
+            height: 158px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 244, 207, 0.72);
+            background: radial-gradient(circle at 30% 25%, #1e4b59 0%, #0b2434 55%, #071422 100%);
+            box-shadow:
+                0 16px 42px rgba(0, 0, 0, 0.58),
+                0 0 38px rgba(94, 234, 212, 0.28),
+                inset 0 2px 14px rgba(255, 244, 207, 0.28),
+                inset 0 -8px 20px rgba(20, 184, 166, 0.24);
+            color: var(--gold-bright);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+
+        .launch-orb:hover {
+            transform: scale(1.06);
+            border-color: #fff8db;
+            box-shadow:
+                0 20px 52px rgba(0, 0, 0, 0.65),
+                0 0 54px rgba(243, 201, 105, 0.42),
+                inset 0 2px 16px rgba(255, 244, 207, 0.4);
+        }
+
+        .launch-orb:active {
+            transform: scale(0.95);
+        }
+
+        .launch-orb.counting {
+            animation: orbPop 0.38s ease;
+        }
+
+        @keyframes orbPop {
+            0% { transform: scale(0.92); }
+            55% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .orb-year {
+            font-family: Georgia, "Times New Roman", Times, serif;
+            font-size: 2.35rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            line-height: 1;
+            background: linear-gradient(180deg, #fff8dc 0%, #f3c969 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .orb-year.big-num {
+            font-size: 3.6rem;
+        }
+
+        .orb-caption {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--teal-bright);
+        }
+
+        /* Primary & Secondary Buttons */
+        .btn-celebrate {
+            position: relative;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 48px;
+            padding: 12px 28px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 244, 207, 0.65);
+            background: linear-gradient(135deg, #fde68a 0%, #f59e0b 48%, #14b8a6 115%);
+            color: #0b1922;
+            font-size: 0.96rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            box-shadow:
+                0 10px 28px rgba(245, 158, 11, 0.34),
+                0 0 22px rgba(20, 184, 166, 0.2),
+                inset 0 1px 1px rgba(255, 255, 255, 0.65);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .btn-celebrate:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.07);
+            box-shadow:
+                0 14px 34px rgba(245, 158, 11, 0.44),
+                0 0 28px rgba(94, 234, 212, 0.28);
+        }
+
+        .btn-celebrate:active {
+            transform: scale(0.96);
+        }
+
+        .btn-teal {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 12px 22px;
+            border-radius: 999px;
+            border: 1px solid rgba(94, 234, 212, 0.48);
+            background: rgba(13, 148, 136, 0.22);
+            color: #ccfbf1;
+            font-size: 0.93rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-teal:hover {
+            background: rgba(20, 184, 166, 0.34);
+            border-color: var(--teal-bright);
+            transform: translateY(-2px);
+        }
+
+        .btn-teal:active {
+            transform: scale(0.96);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 10px 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(94, 234, 212, 0.3);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(94, 234, 212, 0.14);
+            border-color: rgba(94, 234, 212, 0.62);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.97);
+        }
+
+        /* --- Opened Team Bento Celebration Card --- */
+        .wish-card {
+            position: absolute;
+            width: 100%;
+            padding: 28px 22px 26px;
+            border-radius: 28px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            box-shadow:
+                0 28px 72px rgba(0, 0, 0, 0.62),
+                0 0 60px rgba(20, 184, 166, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(34px) scale(0.92);
+            pointer-events: none;
+            visibility: hidden;
+            overflow: hidden;
+            transition: opacity 0.6s ease 0.08s, transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+            user-select: text;
+        }
+
+        /* Subtle shimmering aurora top accent line */
+        .wish-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #14b8a6, #f3c969, #fda4af, #a78bfa, #14b8a6);
+            background-size: 200% 100%;
+            animation: auroraText 5s linear infinite;
+            pointer-events: none;
+        }
+
+        .stage.is-open .wish-card {
+            position: relative;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+            visibility: visible;
+        }
+
+        .card-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(243, 201, 105, 0.12);
+            border: 1px solid rgba(243, 201, 105, 0.34);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            margin-bottom: 10px;
+        }
+
+        .card-year {
+            font-family: Georgia, "Times New Roman", Times, serif;
+            font-size: clamp(2.8rem, 11vw, 4.3rem);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: 0.06em;
+            background: linear-gradient(115deg, #fff8dc 0%, #5eead4 35%, #f3c969 68%, #fda4af 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: auroraText 5.2s linear infinite;
+            margin-bottom: 10px;
+        }
+
+        .card-recipient {
+            font-family: Georgia, "Times New Roman", Times, serif;
+            font-size: clamp(1.38rem, 4.8vw, 1.82rem);
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 14px;
+            line-height: 1.28;
+            word-break: break-word;
+        }
+
+        .card-message {
+            font-size: clamp(0.95rem, 2.7vw, 1.03rem);
+            line-height: 1.68;
+            color: #e2e8f0;
+            margin: 0 auto 20px;
+            max-width: 500px;
+            white-space: pre-line;
+            word-break: break-word;
+        }
+
+        /* --- 4 Interactive Team Wish Tiles --- */
+        .tiles-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--teal-bright);
+            margin-bottom: 10px;
+            opacity: 0.92;
+        }
+
+        .wish-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .wish-tile {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 56px;
+            padding: 11px 12px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.045);
+            color: var(--text-primary);
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .wish-tile:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.085);
+            border-color: rgba(243, 201, 105, 0.45);
+        }
+
+        .wish-tile:active {
+            transform: scale(0.97);
+        }
+
+        .wish-tile.is-active {
+            background: rgba(20, 184, 166, 0.16);
+            border-color: var(--teal-bright);
+            box-shadow: 0 6px 20px rgba(20, 184, 166, 0.22);
+        }
+
+        .wish-tile.is-active[data-theme="health"] {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: #6ee7b7;
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.22);
+        }
+
+        .wish-tile.is-active[data-theme="team"] {
+            background: rgba(14, 165, 233, 0.18);
+            border-color: #7dd3fc;
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.22);
+        }
+
+        .wish-tile.is-active[data-theme="growth"] {
+            background: rgba(245, 158, 11, 0.18);
+            border-color: #fde68a;
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.22);
+        }
+
+        .wish-tile.is-active[data-theme="joy"] {
+            background: rgba(244, 114, 182, 0.18);
+            border-color: #f9a8d4;
+            box-shadow: 0 6px 20px rgba(244, 114, 182, 0.22);
+        }
+
+        .tile-emoji {
+            font-size: 1.45rem;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .tile-title {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .tile-sub {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .tile-note {
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 14px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(94, 234, 212, 0.16);
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--gold-bright);
+            margin-bottom: 16px;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        /* --- Interactive "Pick Your 2027 Blessing" Mini Card --- */
+        .blessing-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: linear-gradient(125deg, rgba(243, 201, 105, 0.11) 0%, rgba(167, 139, 250, 0.1) 55%, rgba(20, 184, 166, 0.11) 100%);
+            border: 1px solid rgba(243, 201, 105, 0.28);
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .blessing-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .blessing-kicker {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold-main);
+            margin-bottom: 3px;
+        }
+
+        .blessing-text {
+            font-size: 0.86rem;
+            line-height: 1.42;
+            color: #f8fafc;
+            word-break: break-word;
+        }
+
+        .blessing-btn {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            min-height: 40px;
+            padding: 8px 13px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 244, 207, 0.45);
+            background: rgba(243, 201, 105, 0.2);
+            color: var(--gold-bright);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.18s ease, background 0.2s ease;
+        }
+
+        .blessing-btn:hover {
+            background: rgba(243, 201, 105, 0.32);
+            transform: translateY(-1px);
+        }
+
+        .blessing-btn:active {
+            transform: scale(0.95);
+        }
+
+        .card-sender {
+            font-family: Georgia, "Times New Roman", Times, serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--gold-main);
+            margin-bottom: 20px;
+            word-break: break-word;
+        }
+
+        .card-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .sky-hint {
+            margin-top: 16px;
+            font-size: 0.79rem;
+            letter-spacing: 0.04em;
+            color: rgba(203, 213, 225, 0.76);
+            text-align: center;
+            pointer-events: none;
+        }
+
+        /* =============================================================
+           5. DISCREET PERSONALIZE FLOATING BUTTON
+           ============================================================= */
+        .personalize-fab {
+            position: fixed;
+            right: 16px;
+            bottom: max(16px, env(safe-area-inset-bottom));
+            z-index: 25;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            min-height: 42px;
+            padding: 9px 15px;
+            border-radius: 999px;
+            border: 1px solid rgba(94, 234, 212, 0.36);
+            background: rgba(6, 20, 32, 0.84);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: var(--gold-bright);
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .personalize-fab:hover {
+            transform: translateY(-2px);
+            border-color: var(--teal-bright);
+            background: rgba(12, 34, 52, 0.94);
+        }
+
+        .personalize-fab:active {
+            transform: scale(0.96);
+        }
+
+        /* =============================================================
+           6. PERSONALIZE & SHARE MODAL
+           ============================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(3, 7, 18, 0.74);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .modal-backdrop.is-visible {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 24px 22px;
+            border-radius: 22px;
+            background: rgba(8, 22, 36, 0.96);
+            border: 1px solid rgba(94, 234, 212, 0.34);
+            box-shadow: 0 26px 70px rgba(0, 0, 0, 0.72);
+            transform: translateY(16px) scale(0.96);
+            transition: transform 0.25s ease;
+            user-select: text;
+        }
+
+        .modal-backdrop.is-visible .modal-card {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .modal-title {
+            font-family: Georgia, "Times New Roman", Times, serif;
+            font-size: 1.3rem;
+            color: var(--gold-bright);
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(94, 234, 212, 0.28);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: rgba(94, 234, 212, 0.16);
+        }
+
+        .field-group {
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--teal-bright);
+            margin-bottom: 6px;
+        }
+
+        .field-input, .field-textarea {
+            width: 100%;
+            padding: 11px 13px;
+            border-radius: 12px;
+            border: 1px solid rgba(94, 234, 212, 0.28);
+            background: rgba(3, 10, 20, 0.8);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.94rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .field-input:focus, .field-textarea:focus {
+            border-color: var(--gold-main);
+            box-shadow: 0 0 0 3px rgba(243, 201, 105, 0.16);
+        }
+
+        .field-textarea {
+            resize: vertical;
+            min-height: 98px;
+            line-height: 1.5;
+        }
+
+        .modal-actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .modal-actions-grid .full-span {
+            grid-column: 1 / -1;
+        }
+
+        .btn-whatsapp {
+            border-color: rgba(74, 222, 128, 0.45);
+            background: rgba(22, 101, 52, 0.36);
+            color: #dcfce7;
+        }
+
+        .btn-whatsapp:hover {
+            background: rgba(22, 163, 74, 0.5);
+            border-color: rgba(74, 222, 128, 0.78);
+        }
+
+        /* =============================================================
+           7. NON-BLOCKING TOAST MESSAGE BOX (NO alert()/confirm())
+           ============================================================= */
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 72px;
+            transform: translateX(-50%) translateY(16px);
+            z-index: 60;
+            max-width: min(92vw, 420px);
+            padding: 11px 18px;
+            border-radius: 12px;
+            background: rgba(8, 24, 38, 0.96);
+            border: 1px solid rgba(94, 234, 212, 0.48);
+            color: var(--gold-bright);
+            font-size: 0.88rem;
+            font-weight: 500;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .toast.is-visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* =============================================================
+           8. RESPONSIVE MOBILE ADJUSTMENTS
+           ============================================================= */
+        @media (max-width: 520px) {
+            body {
+                padding: 72px 12px 84px;
+            }
+            .wish-card {
+                padding: 24px 16px 22px;
+                border-radius: 22px;
+            }
+            .wish-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .wish-tile {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+                padding: 11px 10px;
+            }
+            .blessing-box {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .modal-actions-grid {
+                grid-template-columns: 1fr;
+            }
+            .year-pill {
+                font-size: 0.68rem;
+                padding: 7px 11px;
+                letter-spacing: 0.1em;
+            }
+            .sound-btn {
+                font-size: 0.78rem;
+                padding: 7px 12px;
+            }
+            .card-actions .btn-celebrate,
+            .card-actions .btn-teal {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Soft aurora background layer (non-blocking) -->
+    <div class="aurora-layer" aria-hidden="true">
+        <div class="aurora-blob one"></div>
+        <div class="aurora-blob two"></div>
+        <div class="aurora-blob three"></div>
+    </div>
+
+    <!-- Full-screen fireworks, bokeh & confetti canvas (never blocks clicks) -->
+    <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+    <div class="anar-glow left" aria-hidden="true"></div>
+    <div class="anar-glow right" aria-hidden="true"></div>
+
+    <!-- Top bar with Year Pill & Default-ON Sound Toggle -->
+    <header class="top-bar">
+        <div class="year-pill">
+            <span class="year-dot" aria-hidden="true"></span>
+            <span>TEAM 2027</span>
+        </div>
+        <button id="soundToggleBtn" class="sound-btn" type="button" aria-label="Toggle firework sound">
+            <span id="soundIcon" aria-hidden="true">&#x1F50A;</span>
+            <span id="soundLabel">Sound On</span>
+        </button>
+    </header>
+
+    <!-- Main interactive stage -->
+    <main id="stage" class="stage">
+        <!-- View 1: Interactive Countdown Celebration Orb -->
+        <section class="intro-wrap" aria-label="New Year 2027 Team Celebration Launch">
+            <span class="intro-chip">&#x2728; Cheers To Our Amazing Team</span>
+            <h1 class="intro-heading">Happy New Year 2027</h1>
+            <p class="intro-sub">A special celebration made for <strong id="introRecipient">All Staff Members</strong></p>
+
+            <div class="orb-container">
+                <div class="orb-aura" aria-hidden="true"></div>
+                <div class="orb-ring outer" aria-hidden="true"></div>
+                <div class="orb-ring inner" aria-hidden="true"></div>
+                <button id="launchOrbBtn" class="launch-orb" type="button" aria-label="Tap to start 2027 celebration">
+                    <span id="orbDisplay" class="orb-year">2027</span>
+                    <span id="orbCaption" class="orb-caption">Tap to Ignite</span>
+                </button>
+            </div>
+
+            <button id="openWishBtn" class="btn-celebrate" type="button">
+                <span aria-hidden="true">&#x1F389;</span>
+                <span>Start Celebration</span>
+            </button>
+        </section>
+
+        <!-- View 2: Interactive Glassmorphic Team Bento Card -->
+        <article class="wish-card" aria-label="Happy New Year 2027 Staff Card">
+            <span id="cardBadge" class="card-badge">Team Celebration &bull; 2027</span>
+            <div class="card-year">2027</div>
+
+            <h2 id="cardRecipient" class="card-recipient">Dear All Staff Members</h2>
+            <p id="cardMessage" class="card-message"></p>
+
+            <!-- 4 Clickable Team Wishes (Each launches matching fireworks!) -->
+            <p class="tiles-label">Tap a wish for our team &#x2728;</p>
+            <div class="wish-grid" role="group" aria-label="Team New Year wishes">
+                <button class="wish-tile is-active" type="button" data-theme="health" data-palette="4" data-note="Wishing every member strong health, calm mornings, and lasting energy all year long.">
+                    <span class="tile-emoji" aria-hidden="true">&#x1F4AA;</span>
+                    <span>
+                        <span class="tile-title">Health</span>
+                        <span class="tile-sub">Strength &amp; Vitality</span>
+                    </span>
+                </button>
+                <button class="wish-tile" type="button" data-theme="team" data-palette="2" data-note="Here is to stronger unity, mutual respect, and cheering each other on every day.">
+                    <span class="tile-emoji" aria-hidden="true">&#x1F91D;</span>
+                    <span>
+                        <span class="tile-title">Teamwork</span>
+                        <span class="tile-sub">Unity &amp; Support</span>
+                    </span>
+                </button>
+                <button class="wish-tile" type="button" data-theme="growth" data-palette="0" data-note="May 2027 unlock proud achievements, fresh ideas, and rewarding milestones together.">
+                    <span class="tile-emoji" aria-hidden="true">&#x1F680;</span>
+                    <span>
+                        <span class="tile-title">Success</span>
+                        <span class="tile-sub">Growth &amp; Milestones</span>
+                    </span>
+                </button>
+                <button class="wish-tile" type="button" data-theme="joy" data-palette="3" data-note="Wishing brighter smiles, joyful tea breaks, and warm memories with your loved ones.">
+                    <span class="tile-emoji" aria-hidden="true">&#x1F60A;</span>
+                    <span>
+                        <span class="tile-title">Happiness</span>
+                        <span class="tile-sub">Joy &amp; Peace</span>
+                    </span>
+                </button>
+            </div>
+            <div id="tileNote" class="tile-note" aria-live="polite">
+                Wishing every member strong health, calm mornings, and lasting energy all year long.
+            </div>
+
+            <!-- Interactive Random Blessing for each staff member opening the link -->
+            <div class="blessing-box">
+                <div class="blessing-content">
+                    <span class="blessing-kicker">&#x2728; Your Personal 2027 Blessing</span>
+                    <span id="blessingText" class="blessing-text">Tap the button to reveal a special 2027 wish just for you!</span>
+                </div>
+                <button id="pickBlessingBtn" class="blessing-btn" type="button">
+                    <span aria-hidden="true">&#x1F3B2;</span>
+                    <span>Pick Wish</span>
+                </button>
+            </div>
+
+            <p id="cardSender" class="card-sender">With Warm Wishes &amp; Gratitude, Harpreet Singh</p>
+
+            <!-- Action buttons: Fireworks + Confetti Burst -->
+            <div class="card-actions">
+                <button id="fireworksBtn" class="btn-celebrate" type="button">
+                    <span aria-hidden="true">&#x1F386;</span>
+                    <span>Fireworks</span>
+                </button>
+                <button id="confettiBtn" class="btn-teal" type="button">
+                    <span aria-hidden="true">&#x1F38A;</span>
+                    <span>Confetti Burst</span>
+                </button>
+            </div>
+        </article>
+
+        <p class="sky-hint">Tap anywhere on the sky to launch firecrackers</p>
+    </main>
+
+    <!-- Discreet bottom-right personalization trigger -->
+    <button id="personalizeBtn" class="personalize-fab" type="button" aria-label="Personalize greeting">
+        <span aria-hidden="true">&#x270F;&#xFE0F;</span>
+        <span>Personalize</span>
+    </button>
+
+    <!-- Personalize & Share Modal -->
+    <div id="personalizeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modalTitle" class="modal-title">Personalize &amp; Share</h3>
+                <button id="closeModalBtn" class="modal-close" type="button" aria-label="Close modal">&times;</button>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="inputEnvelopeTo">Home Page Title (Before Opening)</label>
+                <input id="inputEnvelopeTo" class="field-input" type="text" maxlength="80" placeholder="e.g., All Staff Members">
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="inputTo">Card Heading (After Opening)</label>
+                <input id="inputTo" class="field-input" type="text" maxlength="80" placeholder="e.g., Dear All Staff Members">
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="inputFrom">Your Name</label>
+                <input id="inputFrom" class="field-input" type="text" maxlength="80" placeholder="e.g., With Warm Wishes, Harpreet Singh">
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="inputBadge">Top Badge Title</label>
+                <input id="inputBadge" class="field-input" type="text" maxlength="60" placeholder="e.g., Team Celebration &bull; 2027">
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="inputMsg">Team Message</label>
+                <textarea id="inputMsg" class="field-textarea" maxlength="600" placeholder="Write your New Year message for the team..."></textarea>
+            </div>
+
+            <div class="modal-actions-grid">
+                <button id="saveConfigBtn" class="btn-celebrate full-span" type="button">Save &amp; Apply</button>
+                <button id="copyLinkBtn" class="btn-secondary" type="button">&#x1F517; Copy Shareable Link</button>
+                <button id="whatsappShareBtn" class="btn-secondary btn-whatsapp" type="button">&#x1F4AC; Share on WhatsApp</button>
+                <button id="downloadHtmlBtn" class="btn-secondary full-span" type="button">&#x2B07;&#xFE0F; Download Ready HTML</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom notification toast (replaces alert()) -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // =============================================================
+            // 1. SAFE DOM REFERENCES & VIEWPORT SETUP
+            // =============================================================
+            var canvas = document.getElementById("fireworksCanvas");
+            var ctx = canvas ? canvas.getContext("2d") : null;
+            var stage = document.getElementById("stage");
+            var launchOrbBtn = document.getElementById("launchOrbBtn");
+            var orbDisplay = document.getElementById("orbDisplay");
+            var orbCaption = document.getElementById("orbCaption");
+            var openWishBtn = document.getElementById("openWishBtn");
+            var fireworksBtn = document.getElementById("fireworksBtn");
+            var confettiBtn = document.getElementById("confettiBtn");
+            var soundToggleBtn = document.getElementById("soundToggleBtn");
+            var soundIcon = document.getElementById("soundIcon");
+            var soundLabel = document.getElementById("soundLabel");
+
+            var introRecipient = document.getElementById("introRecipient");
+            var cardBadge = document.getElementById("cardBadge");
+            var cardRecipient = document.getElementById("cardRecipient");
+            var cardMessage = document.getElementById("cardMessage");
+            var cardSender = document.getElementById("cardSender");
+            var tileNote = document.getElementById("tileNote");
+            var wishTiles = document.querySelectorAll(".wish-tile");
+            var blessingText = document.getElementById("blessingText");
+            var pickBlessingBtn = document.getElementById("pickBlessingBtn");
+
+            var personalizeBtn = document.getElementById("personalizeBtn");
+            var personalizeModal = document.getElementById("personalizeModal");
+            var closeModalBtn = document.getElementById("closeModalBtn");
+            var inputEnvelopeTo = document.getElementById("inputEnvelopeTo");
+            var inputTo = document.getElementById("inputTo");
+            var inputFrom = document.getElementById("inputFrom");
+            var inputBadge = document.getElementById("inputBadge");
+            var inputMsg = document.getElementById("inputMsg");
+
+            var saveConfigBtn = document.getElementById("saveConfigBtn");
+            var copyLinkBtn = document.getElementById("copyLinkBtn");
+            var whatsappShareBtn = document.getElementById("whatsappShareBtn");
+            var downloadHtmlBtn = document.getElementById("downloadHtmlBtn");
+            var toast = document.getElementById("toast");
+            var toastTimer = null;
+
+            // Declare viewport dimensions up front for strict-mode safety
+            var viewW = window.innerWidth || (document.documentElement && document.documentElement.clientWidth) || 375;
+            var viewH = window.innerHeight || (document.documentElement && document.documentElement.clientHeight) || 667;
+
+            // Curated staff blessings so every colleague gets a fun personal wish
+            var STAFF_BLESSINGS = [
+                "May your morning tea always hit right, your workdays flow smoothly, and your evenings be filled with peace!",
+                "2027 brings you well-deserved appreciation, fresh confidence, and proud new milestones!",
+                "Wishing you boundless good health, stress-free deadlines, and happy weekends all year!",
+                "May every effort you put in this year come back multiplied as joy, growth, and success!",
+                "Here is to laughter in the staff room, supportive colleagues, and wonderful memories ahead!",
+                "A bright door of opportunity is opening for you in 2027 — walk through it with a big smile!",
+                "May peace fill your home, positivity guide your days, and kindness surround your journey!",
+                "Your dedication makes a real difference every single day — wishing you an extraordinary 2027!",
+                "Less hustle, more harmony, stronger health, and lots of reasons to celebrate in 2027!",
+                "May your family stay blessed, safe, smiling, and prosperous throughout the entire new year!"
+            ];
+            var lastBlessingIdx = -1;
+            var countdownActive = false;
+
+            // =============================================================
+            // 2. CONFIGURATION, URL PARAMS, TOAST & SHARE HELPERS
+            // =============================================================
+            function showToast(message) {
+                try {
+                    if (!toast) return;
+                    toast.textContent = message;
+                    toast.classList.add("is-visible");
+                    if (toastTimer) clearTimeout(toastTimer);
+                    toastTimer = setTimeout(function () {
+                        toast.classList.remove("is-visible");
+                    }, 3200);
+                } catch (e) {}
+            }
+
+            var DEFAULT_CONFIG = {
+                envelopeTo: "All Staff Members",
+                to: "Dear All Staff Members",
+                from: "With Warm Wishes & Gratitude, Harpreet Singh",
+                badge: "Team Celebration \u2022 2027",
+                msg: "Wishing every single member of our wonderful staff a bright, healthy, and joyful 2027! Thank you for the teamwork, dedication, support, and positive energy you bring every single day. May this new year bring shared milestones, peace, growth, and countless reasons to smile for you and your families."
+            };
+
+            function readBakedConfig() {
+                try {
+                    var el = document.getElementById("ny-default-config");
+                    if (el && el.textContent) {
+                        var parsed = JSON.parse(el.textContent);
+                        return {
+                            envelopeTo: parsed.envelopeTo || DEFAULT_CONFIG.envelopeTo,
+                            to: parsed.to || DEFAULT_CONFIG.to,
+                            from: parsed.from || DEFAULT_CONFIG.from,
+                            badge: parsed.badge || DEFAULT_CONFIG.badge,
+                            msg: parsed.msg || DEFAULT_CONFIG.msg
+                        };
+                    }
+                } catch (e) {}
+                return {
+                    envelopeTo: DEFAULT_CONFIG.envelopeTo,
+                    to: DEFAULT_CONFIG.to,
+                    from: DEFAULT_CONFIG.from,
+                    badge: DEFAULT_CONFIG.badge,
+                    msg: DEFAULT_CONFIG.msg
+                };
+            }
+
+            function parseParamString(raw) {
+                var result = {};
+                if (!raw || typeof raw !== "string") return result;
+                var cleaned = raw.replace(/^[?#]/, "");
+                if (!cleaned) return result;
+                var pairs = cleaned.split("&");
+                for (var i = 0; i < pairs.length; i++) {
+                    var pair = pairs[i];
+                    if (!pair) continue;
+                    var eqIdx = pair.indexOf("=");
+                    if (eqIdx === -1) continue;
+                    try {
+                        var key = decodeURIComponent(pair.slice(0, eqIdx).replace(/\+/g, " "));
+                        var val = decodeURIComponent(pair.slice(eqIdx + 1).replace(/\+/g, " "));
+                        result[key] = val;
+                    } catch (e) {}
+                }
+                return result;
+            }
+
+            var config = readBakedConfig();
+            try {
+                var queryParams = parseParamString(window.location.search);
+                var hashParams = parseParamString(window.location.hash);
+                var mergedEnv = hashParams.env || queryParams.env || hashParams.envelopeTo || queryParams.envelopeTo;
+                var mergedTo = hashParams.to || queryParams.to;
+                var mergedFrom = hashParams.from || queryParams.from;
+                var mergedBadge = hashParams.badge || queryParams.badge;
+                var mergedMsg = hashParams.msg || queryParams.msg;
+                if (mergedEnv) config.envelopeTo = mergedEnv.slice(0, 80);
+                if (mergedTo) config.to = mergedTo.slice(0, 80);
+                if (mergedFrom) config.from = mergedFrom.slice(0, 80);
+                if (mergedBadge) config.badge = mergedBadge.slice(0, 60);
+                if (mergedMsg) config.msg = mergedMsg.slice(0, 600);
+            } catch (e) {}
+
+            function applyConfigToUI() {
+                if (introRecipient) introRecipient.textContent = config.envelopeTo;
+                if (cardRecipient) cardRecipient.textContent = config.to;
+                if (cardBadge) cardBadge.textContent = config.badge;
+                if (cardMessage) cardMessage.textContent = config.msg;
+                if (cardSender) cardSender.textContent = config.from;
+
+                if (inputEnvelopeTo) inputEnvelopeTo.value = config.envelopeTo;
+                if (inputTo) inputTo.value = config.to;
+                if (inputFrom) inputFrom.value = config.from;
+                if (inputBadge) inputBadge.value = config.badge;
+                if (inputMsg) inputMsg.value = config.msg;
+            }
+
+            function readConfigFromInputs() {
+                return {
+                    envelopeTo: (inputEnvelopeTo && inputEnvelopeTo.value.trim()) ? inputEnvelopeTo.value.trim().slice(0, 80) : DEFAULT_CONFIG.envelopeTo,
+                    to: (inputTo && inputTo.value.trim()) ? inputTo.value.trim().slice(0, 80) : DEFAULT_CONFIG.to,
+                    from: (inputFrom && inputFrom.value.trim()) ? inputFrom.value.trim().slice(0, 80) : DEFAULT_CONFIG.from,
+                    badge: (inputBadge && inputBadge.value.trim()) ? inputBadge.value.trim().slice(0, 60) : DEFAULT_CONFIG.badge,
+                    msg: (inputMsg && inputMsg.value.trim()) ? inputMsg.value.trim().slice(0, 600) : DEFAULT_CONFIG.msg
+                };
+            }
+
+            function buildShareUrl(cfg) {
+                var base = window.location.href.split("#")[0].split("?")[0];
+                var q = "env=" + encodeURIComponent(cfg.envelopeTo) +
+                        "&to=" + encodeURIComponent(cfg.to) +
+                        "&from=" + encodeURIComponent(cfg.from) +
+                        "&badge=" + encodeURIComponent(cfg.badge) +
+                        "&msg=" + encodeURIComponent(cfg.msg);
+                return base + "#" + q;
+            }
+
+            function copyTextSafely(text) {
+                try {
+                    var temp = document.createElement("textarea");
+                    temp.value = text;
+                    temp.setAttribute("readonly", "");
+                    temp.style.position = "fixed";
+                    temp.style.left = "-9999px";
+                    temp.style.top = "0";
+                    document.body.appendChild(temp);
+                    temp.focus();
+                    temp.select();
+                    temp.setSelectionRange(0, temp.value.length);
+                    var ok = document.execCommand("copy");
+                    document.body.removeChild(temp);
+                    return ok;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function downloadStandaloneHtml(cfg) {
+                try {
+                    var clone = document.documentElement.cloneNode(true);
+                    var clonedStage = clone.querySelector("#stage");
+                    if (clonedStage) clonedStage.classList.remove("is-open");
+
+                    var clonedOrb = clone.querySelector("#orbDisplay");
+                    if (clonedOrb) {
+                        clonedOrb.textContent = "2027";
+                        clonedOrb.classList.remove("big-num");
+                    }
+                    var clonedCap = clone.querySelector("#orbCaption");
+                    if (clonedCap) clonedCap.textContent = "Tap to Ignite";
+
+                    var clonedModal = clone.querySelector("#personalizeModal");
+                    if (clonedModal) clonedModal.classList.remove("is-visible");
+
+                    var clonedToast = clone.querySelector("#toast");
+                    if (clonedToast) {
+                        clonedToast.classList.remove("is-visible");
+                        clonedToast.textContent = "";
+                    }
+
+                    var clonedCanvas = clone.querySelector("#fireworksCanvas");
+                    if (clonedCanvas) {
+                        clonedCanvas.removeAttribute("width");
+                        clonedCanvas.removeAttribute("height");
+                    }
+
+                    var cfgNode = clone.querySelector("#ny-default-config");
+                    if (cfgNode) {
+                        cfgNode.textContent = JSON.stringify(cfg)
+                            .replace(/</g, "\\u003c")
+                            .replace(/>/g, "\\u003e")
+                            .replace(/&/g, "\\u0026");
+                    }
+
+                    var htmlOutput = "<!DOCTYPE html>\n" + clone.outerHTML;
+                    var blob = new Blob([htmlOutput], { type: "text/html;charset=utf-8" });
+                    var url = URL.createObjectURL(blob);
+                    var link = document.createElement("a");
+                    var safeName = cfg.envelopeTo.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "staff";
+                    link.href = url;
+                    link.download = "new_year_2027_" + safeName + ".html";
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+                    showToast("Ready HTML downloaded! You can share it in the staff group.");
+                } catch (e) {
+                    showToast("Download is not available in this preview window.");
+                }
+            }
+
+            applyConfigToUI();
+
+            // =============================================================
+            // 3. REALISTIC WEB AUDIO PYROTECHNIC ENGINE (DEFAULT ON)
+            // =============================================================
+            var audioCtx = null;
+            var whiteNoiseBuffer = null;
+            var pinkNoiseBuffer = null;
+            var brownNoiseBuffer = null;
+            var crackBuffer = null;
+            var reverbBuffer = null;
+            var masterGain = null;
+            var masterSum = null;
+            var softLimiter = null;
+            var compressor = null;
+            var dryBus = null;
+            var wetBus = null;
+            var reverbNode = null;
+            var satCurve = null;
+            var soundEnabled = true;
+            var anarFizzCooldown = 0;
+            var anarBoostTimer = 0;
+
+            // Voice-limiting guards prevent dropout even on rapid button clicks
+            var activeVoices = 0;
+            var MAX_TOTAL_VOICES = 44;
+            var lastLaunchSoundMs = 0;
+            var lastBurstSoundMs = 0;
+            var lastFullBurstMs = 0;
+            var lastCrackleMs = 0;
+
+            function makeSaturationCurve(drive) {
+                var k = typeof drive === "number" ? drive : 1.4;
+                var samples = 1024;
+                var curve = new Float32Array(samples);
+                for (var i = 0; i < samples; i++) {
+                    var x = (i * 2) / samples - 1;
+                    curve[i] = ((1 + k) * x) / (1 + k * Math.abs(x));
+                }
+                return curve;
+            }
+
+            function buildNoiseBuffers() {
+                var sr = audioCtx.sampleRate || 44100;
+                var len = Math.floor(sr * 2.5);
+
+                // White noise (crisp fizz & Anar sparks)
+                whiteNoiseBuffer = audioCtx.createBuffer(1, len, sr);
+                var wData = whiteNoiseBuffer.getChannelData(0);
+                for (var i = 0; i < len; i++) {
+                    wData[i] = Math.random() * 2 - 1;
+                }
+
+                // Pink noise (natural explosion body & sky roll)
+                pinkNoiseBuffer = audioCtx.createBuffer(1, len, sr);
+                var pData = pinkNoiseBuffer.getChannelData(0);
+                var b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+                var maxP = 0.001;
+                for (var j = 0; j < len; j++) {
+                    var white = Math.random() * 2 - 1;
+                    b0 = 0.99886 * b0 + white * 0.0555179;
+                    b1 = 0.99332 * b1 + white * 0.0750759;
+                    b2 = 0.96900 * b2 + white * 0.1538520;
+                    b3 = 0.86650 * b3 + white * 0.3104856;
+                    b4 = 0.55000 * b4 + white * 0.5329522;
+                    b5 = -0.7616 * b5 - white * 0.0168980;
+                    var sample = b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362;
+                    b6 = white * 0.115926;
+                    pData[j] = sample;
+                    if (Math.abs(sample) > maxP) maxP = Math.abs(sample);
+                }
+                for (var pIdx = 0; pIdx < len; pIdx++) {
+                    pData[pIdx] /= maxP;
+                }
+
+                // Brown noise (deep mortar & chest-thump bass)
+                brownNoiseBuffer = audioCtx.createBuffer(1, len, sr);
+                var brData = brownNoiseBuffer.getChannelData(0);
+                var lastOut = 0;
+                var maxBr = 0.001;
+                for (var b = 0; b < len; b++) {
+                    var wn = Math.random() * 2 - 1;
+                    lastOut = (lastOut + 0.04 * wn) / 1.04;
+                    brData[b] = lastOut;
+                    if (Math.abs(lastOut) > maxBr) maxBr = Math.abs(lastOut);
+                }
+                for (var brIdx = 0; brIdx < len; brIdx++) {
+                    brData[brIdx] /= maxBr;
+                }
+
+                // Gunpowder crack transient
+                var cLen = Math.floor(sr * 0.14);
+                crackBuffer = audioCtx.createBuffer(1, cLen, sr);
+                var cData = crackBuffer.getChannelData(0);
+                for (var c = 0; c < cLen; c++) {
+                    var u = c / cLen;
+                    var env = u < 0.015 ? (u / 0.015) : Math.pow(1 - u, 4.4);
+                    var grit = Math.random() < 0.2 ? (Math.random() > 0.5 ? 1 : -1) : (Math.random() * 2 - 1);
+                    cData[c] = grit * env;
+                }
+
+                // Stereo open-air night sky impulse response
+                var rLen = Math.floor(sr * 2.1);
+                reverbBuffer = audioCtx.createBuffer(2, rLen, sr);
+                var echoTaps = [0.13, 0.27, 0.44, 0.67, 0.94];
+                for (var ch = 0; ch < 2; ch++) {
+                    var rData = reverbBuffer.getChannelData(ch);
+                    var lp = 0;
+                    for (var r = 0; r < rLen; r++) {
+                        var envR = Math.pow(1 - r / rLen, 2.65);
+                        var raw = (Math.random() * 2 - 1) * envR;
+                        lp = lp * 0.62 + raw * 0.38;
+                        rData[r] = lp * 0.72;
+                    }
+                    for (var t = 0; t < echoTaps.length; t++) {
+                        var tapTime = echoTaps[t] + (ch === 1 ? 0.018 : 0) + Math.random() * 0.012;
+                        var tapStart = Math.floor(tapTime * sr);
+                        var tapLen = Math.floor(sr * 0.06);
+                        var tapAmp = 0.26 / (t + 1.25);
+                        for (var k = 0; k < tapLen && (tapStart + k) < rLen; k++) {
+                            var kEnv = Math.sin((k / tapLen) * Math.PI);
+                            rData[tapStart + k] += (Math.random() * 2 - 1) * kEnv * tapAmp;
+                        }
+                    }
+                }
+            }
+
+            function ensureAudio() {
+                try {
+                    var AudioCtor = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtor) return false;
+                    if (!audioCtx) {
+                        audioCtx = new AudioCtor();
+                        satCurve = makeSaturationCurve(1.4);
+                        buildNoiseBuffers();
+
+                        masterGain = audioCtx.createGain();
+                        masterGain.gain.value = soundEnabled ? 0.9 : 0.0001;
+
+                        masterSum = audioCtx.createGain();
+                        masterSum.gain.value = 0.85;
+
+                        var outputStage = masterSum;
+                        if (typeof audioCtx.createWaveShaper === "function" && satCurve) {
+                            softLimiter = audioCtx.createWaveShaper();
+                            softLimiter.curve = satCurve;
+                            softLimiter.oversample = "none";
+                            masterSum.connect(softLimiter);
+                            outputStage = softLimiter;
+                        }
+
+                        if (typeof audioCtx.createDynamicsCompressor === "function") {
+                            compressor = audioCtx.createDynamicsCompressor();
+                            compressor.threshold.value = -10;
+                            compressor.knee.value = 16;
+                            compressor.ratio.value = 4;
+                            compressor.attack.value = 0.008;
+                            compressor.release.value = 0.14;
+                            outputStage.connect(compressor);
+                            compressor.connect(masterGain);
+                        } else {
+                            outputStage.connect(masterGain);
+                        }
+                        masterGain.connect(audioCtx.destination);
+
+                        dryBus = audioCtx.createGain();
+                        dryBus.gain.value = 1.0;
+                        dryBus.connect(masterSum);
+
+                        if (typeof audioCtx.createConvolver === "function" && reverbBuffer) {
+                            reverbNode = audioCtx.createConvolver();
+                            reverbNode.buffer = reverbBuffer;
+                            var reverbFilter = audioCtx.createBiquadFilter();
+                            reverbFilter.type = "lowpass";
+                            reverbFilter.frequency.value = 1100;
+                            var reverbGain = audioCtx.createGain();
+                            reverbGain.gain.value = 0.45;
+
+                            wetBus = audioCtx.createGain();
+                            wetBus.gain.value = 1.0;
+                            wetBus.connect(reverbNode);
+                            reverbNode.connect(reverbFilter);
+                            reverbFilter.connect(reverbGain);
+                            reverbGain.connect(masterSum);
+                        } else {
+                            wetBus = dryBus;
+                        }
+                    }
+
+                    if ((audioCtx.state === "suspended" || audioCtx.state === "interrupted") && typeof audioCtx.resume === "function") {
+                        audioCtx.resume().catch(function () {});
+                    }
+                    if (masterGain && audioCtx) {
+                        masterGain.gain.setTargetAtTime(soundEnabled ? 0.9 : 0.0001, audioCtx.currentTime, 0.02);
+                    }
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function calcPan(xPos) {
+                if (typeof xPos === "number" && isFinite(xPos) && viewW > 0) {
+                    return Math.max(-0.85, Math.min(0.85, (xPos / viewW) * 1.6 - 0.8));
+                }
+                return 0;
+            }
+
+            function routeVoice(outNode, sourceNode, panVal, dryLevel, wetLevel, fallbackMs, extraNodes) {
+                var cleanNodes = extraNodes ? extraNodes.slice() : [];
+                if (sourceNode) cleanNodes.push(sourceNode);
+                if (outNode && outNode !== sourceNode) cleanNodes.push(outNode);
+
+                var target = outNode;
+                if (typeof audioCtx.createStereoPanner === "function") {
+                    var panner = audioCtx.createStereoPanner();
+                    panner.pan.value = isFinite(panVal) ? Math.max(-0.85, Math.min(0.85, panVal)) : 0;
+                    outNode.connect(panner);
+                    target = panner;
+                    cleanNodes.push(panner);
+                }
+                if (dryLevel > 0 && dryBus) {
+                    var dGain = audioCtx.createGain();
+                    dGain.gain.value = dryLevel;
+                    target.connect(dGain);
+                    dGain.connect(dryBus);
+                    cleanNodes.push(dGain);
+                }
+                if (wetLevel > 0 && wetBus && wetBus !== dryBus) {
+                    var wGain = audioCtx.createGain();
+                    wGain.gain.value = wetLevel;
+                    target.connect(wGain);
+                    wGain.connect(wetBus);
+                    cleanNodes.push(wGain);
+                }
+
+                activeVoices++;
+                var cleaned = false;
+                var timerId = null;
+
+                function cleanup() {
+                    if (cleaned) return;
+                    cleaned = true;
+                    if (timerId) {
+                        clearTimeout(timerId);
+                        timerId = null;
+                    }
+                    activeVoices = Math.max(0, activeVoices - 1);
+                    for (var i = 0; i < cleanNodes.length; i++) {
+                        try { cleanNodes[i].disconnect(); } catch (e) {}
+                    }
+                }
+
+                try {
+                    if (sourceNode) sourceNode.onended = cleanup;
+                } catch (e) {}
+                timerId = setTimeout(cleanup, Math.max(200, (fallbackMs || 1000) + 180));
+            }
+
+            function randomOffset(buffer, clipDur) {
+                if (!buffer || buffer.duration <= clipDur + 0.05) return 0;
+                return Math.random() * (buffer.duration - clipDur - 0.05);
+            }
+
+            function updateSoundUI() {
+                if (soundIcon) soundIcon.textContent = soundEnabled ? "\uD83D\uDD0A" : "\uD83D\uDD07";
+                if (soundLabel) soundLabel.textContent = soundEnabled ? "Sound On" : "Sound Off";
+            }
+
+            function setSound(enabled) {
+                if (enabled) {
+                    soundEnabled = ensureAudio();
+                } else {
+                    soundEnabled = false;
+                }
+                if (masterGain && audioCtx) {
+                    try {
+                        masterGain.gain.setTargetAtTime(soundEnabled ? 0.9 : 0.0001, audioCtx.currentTime, 0.03);
+                    } catch (e) {}
+                }
+                updateSoundUI();
+            }
+
+            ensureAudio();
+            updateSoundUI();
+
+            function unlockAudioOnGesture() {
+                if (soundEnabled && (!audioCtx || audioCtx.state !== "running")) {
+                    ensureAudio();
+                }
+            }
+            document.addEventListener("pointerdown", unlockAudioOnGesture);
+            document.addEventListener("touchstart", unlockAudioOnGesture);
+            document.addEventListener("click", unlockAudioOnGesture);
+            document.addEventListener("keydown", unlockAudioOnGesture);
+
+            if (soundToggleBtn) {
+                soundToggleBtn.addEventListener("click", function () {
+                    setSound(!soundEnabled);
+                    if (soundEnabled) playCrackle();
+                });
+            }
+
+            // Soft celebratory chime for countdown ticks, wish tiles & blessing picks
+            function playSparkChime(freq, duration) {
+                if (!soundEnabled || !audioCtx || audioCtx.state !== "running" || activeVoices >= 34) return;
+                try {
+                    var now = audioCtx.currentTime;
+                    var dur = duration || 0.36;
+                    var osc = audioCtx.createOscillator();
+                    var g = audioCtx.createGain();
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(freq || 660, now);
+                    osc.frequency.exponentialRampToValueAtTime((freq || 660) * 1.015, now + dur);
+                    g.gain.setValueAtTime(0.001, now);
+                    g.gain.linearRampToValueAtTime(0.09, now + 0.015);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+                    osc.connect(g);
+                    routeVoice(g, osc, 0, 0.55, 0.45, dur * 1000);
+                    osc.start(now);
+                    osc.stop(now + dur + 0.02);
+                } catch (e) {}
+            }
+
+            function playLaunchSound(xPos, withWhistle) {
+                if (!soundEnabled || !audioCtx || !brownNoiseBuffer || !pinkNoiseBuffer || audioCtx.state !== "running") return;
+                var nowMs = Date.now();
+                if (nowMs - lastLaunchSoundMs < 90 || activeVoices >= 30) return;
+                lastLaunchSoundMs = nowMs;
+                try {
+                    var now = audioCtx.currentTime;
+                    var pan = calcPan(xPos);
+
+                    var thumpNoise = audioCtx.createBufferSource();
+                    thumpNoise.buffer = brownNoiseBuffer;
+                    var thumpFilter = audioCtx.createBiquadFilter();
+                    thumpFilter.type = "bandpass";
+                    thumpFilter.frequency.setValueAtTime(220, now);
+                    thumpFilter.frequency.exponentialRampToValueAtTime(92, now + 0.16);
+                    thumpFilter.Q.value = 1.6;
+                    var thumpGain = audioCtx.createGain();
+                    thumpGain.gain.setValueAtTime(0.001, now);
+                    thumpGain.gain.linearRampToValueAtTime(0.22, now + 0.015);
+                    thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+                    thumpNoise.connect(thumpFilter);
+                    thumpFilter.connect(thumpGain);
+                    routeVoice(thumpGain, thumpNoise, pan, 0.85, 0.28, 220, [thumpFilter]);
+                    thumpNoise.start(now, randomOffset(brownNoiseBuffer, 0.2), 0.2);
+
+                    var hissSrc = audioCtx.createBufferSource();
+                    hissSrc.buffer = pinkNoiseBuffer;
+                    var hissFilter = audioCtx.createBiquadFilter();
+                    hissFilter.type = "bandpass";
+                    hissFilter.frequency.setValueAtTime(880, now);
+                    hissFilter.frequency.exponentialRampToValueAtTime(2350, now + 0.44);
+                    hissFilter.Q.value = 0.85;
+                    var hissGain = audioCtx.createGain();
+                    hissGain.gain.setValueAtTime(0.001, now);
+                    hissGain.gain.linearRampToValueAtTime(0.08, now + 0.05);
+                    hissGain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+                    hissSrc.connect(hissFilter);
+                    hissFilter.connect(hissGain);
+                    routeVoice(hissGain, hissSrc, pan, 0.65, 0.3, 520, [hissFilter]);
+                    hissSrc.start(now, randomOffset(pinkNoiseBuffer, 0.5), 0.5);
+
+                    if (withWhistle && activeVoices < 24) {
+                        var wOsc = audioCtx.createOscillator();
+                        var wLfo = audioCtx.createOscillator();
+                        var wLfoGain = audioCtx.createGain();
+                        var wGain = audioCtx.createGain();
+                        wOsc.type = "sine";
+                        var fStart = 1480 + Math.random() * 340;
+                        wOsc.frequency.setValueAtTime(fStart, now + 0.02);
+                        wOsc.frequency.exponentialRampToValueAtTime(fStart + 860 + Math.random() * 300, now + 0.46);
+                        wLfo.frequency.value = 17 + Math.random() * 6;
+                        wLfoGain.gain.value = 58;
+                        wLfo.connect(wLfoGain);
+                        wLfoGain.connect(wOsc.frequency);
+                        wGain.gain.setValueAtTime(0.001, now + 0.02);
+                        wGain.gain.linearRampToValueAtTime(0.024, now + 0.08);
+                        wGain.gain.exponentialRampToValueAtTime(0.001, now + 0.47);
+                        wOsc.connect(wGain);
+                        routeVoice(wGain, wOsc, pan, 0.6, 0.36, 520, [wLfo, wLfoGain]);
+                        wLfo.start(now + 0.02);
+                        wOsc.start(now + 0.02);
+                        wLfo.stop(now + 0.48);
+                        wOsc.stop(now + 0.48);
+                    }
+                } catch (e) {}
+            }
+
+            function playBurstSound(intensity, xPos, yPos, style) {
+                if (!soundEnabled || !audioCtx || !brownNoiseBuffer || !pinkNoiseBuffer || !crackBuffer || audioCtx.state !== "running") return;
+                var nowMs = Date.now();
+                if (nowMs - lastBurstSoundMs < 75 || activeVoices >= MAX_TOTAL_VOICES) return;
+                lastBurstSoundMs = nowMs;
+
+                var useCompact = (nowMs - lastFullBurstMs < 165) || activeVoices >= 26;
+                if (!useCompact) lastFullBurstMs = nowMs;
+
+                try {
+                    var scale = Math.min(1.3, Math.max(0.72, intensity || 1)) * (useCompact ? 0.78 : 1.0);
+                    var pan = calcPan(xPos);
+                    var heightRatio = (typeof yPos === "number" && isFinite(yPos) && viewH > 0)
+                        ? Math.min(1, Math.max(0, 1 - yPos / viewH))
+                        : 0.65;
+                    var offsetSec = 0.01 + heightRatio * 0.025;
+                    var t0 = audioCtx.currentTime + offsetSec;
+
+                    function triggerCrack(startAt, crackVol, delayMs) {
+                        var crackSrc = audioCtx.createBufferSource();
+                        crackSrc.buffer = crackBuffer;
+                        crackSrc.playbackRate.value = 0.85 + Math.random() * 0.32;
+                        var hp = audioCtx.createBiquadFilter();
+                        hp.type = "highpass";
+                        hp.frequency.value = 420;
+                        var lp = audioCtx.createBiquadFilter();
+                        lp.type = "lowpass";
+                        lp.frequency.value = 4200 - heightRatio * 1050;
+                        var cGain = audioCtx.createGain();
+                        cGain.gain.setValueAtTime(crackVol, startAt);
+                        cGain.gain.exponentialRampToValueAtTime(0.001, startAt + 0.13);
+                        crackSrc.connect(hp);
+                        hp.connect(lp);
+                        lp.connect(cGain);
+                        routeVoice(cGain, crackSrc, pan, 0.9, 0.35, delayMs + 180, [hp, lp]);
+                        crackSrc.start(startAt);
+                    }
+
+                    triggerCrack(t0, 0.48 * scale, offsetSec * 1000);
+                    if (!useCompact && style === "doubleRing") {
+                        triggerCrack(t0 + 0.11, 0.34 * scale, offsetSec * 1000 + 110);
+                    }
+
+                    var boomSrc = audioCtx.createBufferSource();
+                    boomSrc.buffer = brownNoiseBuffer;
+                    var boomFilter = audioCtx.createBiquadFilter();
+                    boomFilter.type = "lowpass";
+                    boomFilter.frequency.setValueAtTime(520, t0);
+                    boomFilter.frequency.exponentialRampToValueAtTime(68, t0 + 0.58);
+                    var boomGain = audioCtx.createGain();
+                    boomGain.gain.setValueAtTime(0.001, t0);
+                    boomGain.gain.linearRampToValueAtTime(0.58 * scale, t0 + 0.009);
+                    boomGain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.62);
+                    boomSrc.connect(boomFilter);
+                    boomFilter.connect(boomGain);
+                    routeVoice(boomGain, boomSrc, pan, 0.88, 0.5, offsetSec * 1000 + 660, [boomFilter]);
+                    boomSrc.start(t0, randomOffset(brownNoiseBuffer, 0.66), 0.66);
+
+                    if (useCompact) return;
+
+                    var subOsc = audioCtx.createOscillator();
+                    var subGain = audioCtx.createGain();
+                    subOsc.type = "sine";
+                    subOsc.frequency.setValueAtTime(92 + Math.random() * 14, t0);
+                    subOsc.frequency.exponentialRampToValueAtTime(28, t0 + 0.21);
+                    subGain.gain.setValueAtTime(0.001, t0);
+                    subGain.gain.linearRampToValueAtTime(0.28 * scale, t0 + 0.008);
+                    subGain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.24);
+                    subOsc.connect(subGain);
+                    routeVoice(subGain, subOsc, pan, 0.82, 0.24, offsetSec * 1000 + 280);
+                    subOsc.start(t0);
+                    subOsc.stop(t0 + 0.25);
+
+                    var tailDur = style === "willow" ? 1.65 : 1.25;
+                    var tailSrc = audioCtx.createBufferSource();
+                    tailSrc.buffer = pinkNoiseBuffer;
+                    var tailFilter = audioCtx.createBiquadFilter();
+                    tailFilter.type = "lowpass";
+                    tailFilter.frequency.setValueAtTime(760 - heightRatio * 140, t0 + 0.02);
+                    tailFilter.frequency.exponentialRampToValueAtTime(115, t0 + tailDur);
+                    var tailGain = audioCtx.createGain();
+                    tailGain.gain.setValueAtTime(0.001, t0);
+                    tailGain.gain.linearRampToValueAtTime(0.2 * scale, t0 + 0.04);
+                    tailGain.gain.exponentialRampToValueAtTime(0.06 * scale, t0 + tailDur * 0.45);
+                    tailGain.gain.exponentialRampToValueAtTime(0.001, t0 + tailDur);
+                    tailSrc.connect(tailFilter);
+                    tailFilter.connect(tailGain);
+                    routeVoice(tailGain, tailSrc, pan, 0.4, 0.82, offsetSec * 1000 + tailDur * 1000, [tailFilter]);
+                    tailSrc.start(t0, randomOffset(pinkNoiseBuffer, tailDur), tailDur);
+
+                    var echoDelay = 0.26 + Math.random() * 0.1;
+                    var echoSrc = audioCtx.createBufferSource();
+                    echoSrc.buffer = brownNoiseBuffer;
+                    var echoFilter = audioCtx.createBiquadFilter();
+                    echoFilter.type = "lowpass";
+                    echoFilter.frequency.value = 260;
+                    var echoGain = audioCtx.createGain();
+                    echoGain.gain.setValueAtTime(0.001, t0 + echoDelay);
+                    echoGain.gain.linearRampToValueAtTime(0.13 * scale, t0 + echoDelay + 0.07);
+                    echoGain.gain.exponentialRampToValueAtTime(0.001, t0 + echoDelay + 0.6);
+                    echoSrc.connect(echoFilter);
+                    echoFilter.connect(echoGain);
+                    routeVoice(echoGain, echoSrc, -pan * 0.65, 0.24, 0.72, (offsetSec + echoDelay + 0.64) * 1000, [echoFilter]);
+                    echoSrc.start(t0 + echoDelay, randomOffset(brownNoiseBuffer, 0.64), 0.64);
+                } catch (e) {}
+            }
+
+            function playCrackleCluster(xPos, yPos, count, duration) {
+                if (!soundEnabled || !audioCtx || !crackBuffer || audioCtx.state !== "running") return;
+                var nowMs = Date.now();
+                if (nowMs - lastCrackleMs < 135) return;
+                var budget = Math.max(0, 36 - activeVoices);
+                if (budget < 3) return;
+                lastCrackleMs = nowMs;
+                try {
+                    var baseNow = audioCtx.currentTime;
+                    var basePan = calcPan(xPos);
+                    var safeCount = Math.min(budget, Math.min(16, Math.max(3, count || 12)));
+                    var dur = duration || 0.72;
+                    for (var c = 0; c < safeCount; c++) {
+                        var delay = Math.pow(Math.random(), 1.35) * dur;
+                        var t = baseNow + delay;
+                        var src = audioCtx.createBufferSource();
+                        src.buffer = crackBuffer;
+                        src.playbackRate.value = 0.9 + Math.random() * 0.85;
+
+                        var bp = audioCtx.createBiquadFilter();
+                        bp.type = "bandpass";
+                        bp.frequency.value = 2100 + Math.random() * 3200;
+                        bp.Q.value = 1.15;
+
+                        var gain = audioCtx.createGain();
+                        var snapVol = 0.08 + Math.random() * 0.11;
+                        var snapLen = 0.025 + Math.random() * 0.032;
+                        gain.gain.setValueAtTime(snapVol, t);
+                        gain.gain.exponentialRampToValueAtTime(0.001, t + snapLen);
+
+                        src.connect(bp);
+                        bp.connect(gain);
+                        routeVoice(gain, src, basePan + (Math.random() * 0.44 - 0.22), 0.8, 0.28, (delay + snapLen) * 1000, [bp]);
+                        src.start(t, 0, snapLen + 0.01);
+                    }
+                } catch (e) {}
+            }
+
+            function updateAnarFizz(dt) {
+                if (!soundEnabled || !audioCtx || !whiteNoiseBuffer || audioCtx.state !== "running") return;
+                anarFizzCooldown -= dt;
+                if (anarFizzCooldown > 0 || activeVoices >= 24) return;
+                anarFizzCooldown = 0.07 + Math.random() * 0.04;
+                try {
+                    var now = audioCtx.currentTime;
+                    var boostVol = Math.min(1, anarBoostTimer / 2.5);
+                    var sides = [-0.7, 0.7];
+                    for (var s = 0; s < sides.length; s++) {
+                        var src = audioCtx.createBufferSource();
+                        src.buffer = whiteNoiseBuffer;
+                        var hp = audioCtx.createBiquadFilter();
+                        hp.type = "highpass";
+                        hp.frequency.value = 2400 + Math.random() * 1100;
+                        var lp = audioCtx.createBiquadFilter();
+                        lp.type = "lowpass";
+                        lp.frequency.value = 6200;
+                        var gain = audioCtx.createGain();
+                        var peak = (0.016 + Math.random() * 0.014) * boostVol;
+                        gain.gain.setValueAtTime(0.001, now);
+                        gain.gain.linearRampToValueAtTime(peak, now + 0.015);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+                        src.connect(hp);
+                        hp.connect(lp);
+                        lp.connect(gain);
+                        routeVoice(gain, src, sides[s], 0.72, 0.16, 150, [hp, lp]);
+                        src.start(now, randomOffset(whiteNoiseBuffer, 0.12), 0.12);
+                    }
+                } catch (e) {}
+            }
+
+            function playCrackle() {
+                lastCrackleMs = 0;
+                playCrackleCluster(viewW * 0.5, viewH * 0.32, 14, 0.5);
+            }
+
+            // =============================================================
+            // 4. FIREWORKS, BOKEH, ANAR FOUNTAINS & CONFETTI CANVAS ENGINE
+            // =============================================================
+            var PALETTES = [
+                ["#fde68a", "#f59e0b", "#fffbeb"], // 0: Champagne gold
+                ["#5eead4", "#14b8a6", "#ccfbf1"], // 1: Emerald teal
+                ["#7dd3fc", "#38bdf8", "#f0f9ff"], // 2: Sky blue & frost
+                ["#fda4af", "#fb7185", "#fff1f2"], // 3: Rose coral
+                ["#6ee7b7", "#34d399", "#fde68a"], // 4: Mint & gold
+                ["#c4b5fd", "#a78bfa", "#fef08a"]  // 5: Aurora lavender & gold
+            ];
+            var CONFETTI_COLORS = ["#f3c969", "#5eead4", "#fda4af", "#c4b5fd", "#7dd3fc", "#fff4cf", "#6ee7b7"];
+            var STYLES = ["chrysanthemum", "willow", "doubleRing", "crackle", "palm", "starburst"];
+
+            var stars = [];
+            var bokeh = [];
+            var rockets = [];
+            var particles = [];
+            var confetti = [];
+            var flashes = [];
+            var smokeRings = [];
+            var autoRocketTimer = 1.6;
+            var pendingRockets = 0;
+            var lastTime = 0;
+            var maxParticles = 700;
+            var maxConfetti = 180;
+
+            function randRange(min, max) {
+                return min + Math.random() * (max - min);
+            }
+
+            function pickRandom(arr) {
+                return arr[Math.floor(Math.random() * arr.length)];
+            }
+
+            function resizeCanvas() {
+                if (!canvas || !ctx) return;
+                var dpr = Math.min(window.devicePixelRatio || 1, 2);
+                viewW = window.innerWidth || document.documentElement.clientWidth || 375;
+                viewH = window.innerHeight || document.documentElement.clientHeight || 667;
+                canvas.width = Math.floor(viewW * dpr);
+                canvas.height = Math.floor(viewH * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                buildAmbientSky();
+            }
+
+            function buildAmbientSky() {
+                stars = [];
+                var starCount = Math.min(130, Math.floor((viewW * viewH) / 9000));
+                for (var i = 0; i < starCount; i++) {
+                    stars.push({
+                        x: Math.random() * viewW,
+                        y: Math.random() * viewH * 0.85,
+                        r: randRange(0.6, 1.8),
+                        phase: Math.random() * Math.PI * 2,
+                        speed: randRange(1.2, 3.2)
+                    });
+                }
+
+                // Soft drifting bokeh orbs for festive team atmosphere
+                bokeh = [];
+                var bCount = Math.min(18, Math.max(10, Math.floor(viewW / 65)));
+                var bColors = ["rgba(94,234,212,", "rgba(243,201,105,", "rgba(253,164,175,", "rgba(196,181,253,"];
+                for (var b = 0; b < bCount; b++) {
+                    bokeh.push({
+                        x: Math.random() * viewW,
+                        y: Math.random() * viewH,
+                        r: randRange(10, 34),
+                        vy: -randRange(7, 18),
+                        drift: randRange(0.4, 1.1),
+                        phase: Math.random() * Math.PI * 2,
+                        alpha: randRange(0.035, 0.085),
+                        color: bColors[b % bColors.length]
+                    });
+                }
+            }
+
+            function spawnConfettiBurst(originX, originY, count) {
+                var cx = typeof originX === "number" ? originX : viewW * 0.5;
+                var cy = typeof originY === "number" ? originY : viewH * 0.28;
+                var total = count || 65;
+                for (var i = 0; i < total; i++) {
+                    if (confetti.length >= maxConfetti) confetti.shift();
+                    var angle = randRange(-Math.PI * 0.92, -Math.PI * 0.08);
+                    var speed = randRange(130, 390);
+                    confetti.push({
+                        x: cx + randRange(-28, 28),
+                        y: cy + randRange(-14, 14),
+                        vx: Math.cos(angle) * speed + randRange(-60, 60),
+                        vy: Math.sin(angle) * speed,
+                        w: randRange(6, 11),
+                        h: randRange(3.5, 6.5),
+                        color: pickRandom(CONFETTI_COLORS),
+                        rot: Math.random() * Math.PI * 2,
+                        rotSpeed: randRange(-8, 8),
+                        swayPhase: Math.random() * Math.PI * 2,
+                        swaySpeed: randRange(3, 6),
+                        alpha: 1,
+                        life: 0,
+                        maxLife: randRange(2.8, 4.4)
+                    });
+                }
+            }
+
+            function launchRocket(targetX, targetY, forcedStyle, paletteIndex) {
+                if (rockets.length >= 22) return;
+                var startX = randRange(viewW * 0.14, viewW * 0.86);
+                var destX = (typeof targetX === "number") ? targetX : randRange(viewW * 0.12, viewW * 0.88);
+                var destY = (typeof targetY === "number") ? Math.min(viewH * 0.72, Math.max(viewH * 0.1, targetY)) : randRange(viewH * 0.12, viewH * 0.44);
+                var flightTime = randRange(0.6, 0.94);
+                var palette = (typeof paletteIndex === "number" && PALETTES[paletteIndex]) ? PALETTES[paletteIndex] : pickRandom(PALETTES);
+                var style = forcedStyle || pickRandom(STYLES);
+
+                rockets.push({
+                    x: startX,
+                    y: viewH + 10,
+                    vx: (destX - startX) / flightTime,
+                    vy: (destY - (viewH + 10)) / flightTime,
+                    targetY: destY,
+                    color: palette[0],
+                    palette: palette,
+                    style: style,
+                    trail: []
+                });
+
+                playLaunchSound(startX, style === "crackle" || Math.random() < 0.28);
+            }
+
+            function launchSalvo(count, boostSeconds) {
+                anarBoostTimer = Math.max(anarBoostTimer, boostSeconds || 3.4);
+                var maxPending = 20;
+                var allowed = Math.max(0, Math.min(count, maxPending - pendingRockets));
+                if (allowed <= 0) {
+                    launchRocket(randRange(viewW * 0.2, viewW * 0.8), randRange(viewH * 0.15, viewH * 0.38));
+                    return;
+                }
+                for (var i = 0; i < allowed; i++) {
+                    pendingRockets++;
+                    (function (idx) {
+                        setTimeout(function () {
+                            pendingRockets = Math.max(0, pendingRockets - 1);
+                            var spreadX = viewW * (0.14 + ((idx % 5) / 4) * 0.72) + randRange(-26, 26);
+                            var spreadY = randRange(viewH * 0.14, viewH * 0.42);
+                            launchRocket(spreadX, spreadY, STYLES[idx % STYLES.length]);
+                        }, idx * 200 + Math.random() * 140);
+                    })(i);
+                }
+            }
+
+            function explodeRocket(rocket) {
+                var x = rocket.x;
+                var y = rocket.y;
+                var palette = rocket.palette;
+                var style = rocket.style;
+
+                flashes.push({
+                    x: x,
+                    y: y,
+                    radius: randRange(72, 124),
+                    alpha: 0.34,
+                    color: palette[0]
+                });
+
+                smokeRings.push({
+                    x: x,
+                    y: y,
+                    radius: 8,
+                    maxRadius: randRange(65, 118),
+                    alpha: 0.22
+                });
+
+                playBurstSound(style === "willow" ? 1.3 : (style === "doubleRing" ? 1.15 : 1.0), x, y, style);
+
+                if (style === "starburst") {
+                    // Crisp 5-point glowing star shell
+                    var pts = 50;
+                    for (var s = 0; s < pts; s++) {
+                        var angS = (Math.PI * 2 * s) / pts;
+                        var mod = 0.52 + 0.48 * Math.abs(Math.cos(angS * 2.5));
+                        var spdS = randRange(135, 185) * mod + 48;
+                        particles.push({
+                            x: x, y: y,
+                            vx: Math.cos(angS) * spdS,
+                            vy: Math.sin(angS) * spdS,
+                            drag: 0.96, gravity: 68,
+                            alpha: 1, decay: randRange(0.55, 0.78),
+                            size: randRange(2.1, 3.2),
+                            color: s % 2 === 0 ? palette[0] : palette[2],
+                            trail: [], twinkle: true, crackle: false
+                        });
+                    }
+                } else if (style === "doubleRing") {
+                    var outerCount = 46;
+                    for (var i = 0; i < outerCount; i++) {
+                        var ang = (Math.PI * 2 * i) / outerCount + randRange(-0.04, 0.04);
+                        var spd = randRange(165, 225);
+                        particles.push({
+                            x: x, y: y,
+                            vx: Math.cos(ang) * spd,
+                            vy: Math.sin(ang) * spd,
+                            drag: 0.962, gravity: 78,
+                            alpha: 1, decay: randRange(0.58, 0.85),
+                            size: randRange(2.1, 3.1),
+                            color: palette[0],
+                            trail: [], twinkle: i % 3 === 0, crackle: false
+                        });
+                    }
+                    var innerCount = 26;
+                    for (var j = 0; j < innerCount; j++) {
+                        var iAng = (Math.PI * 2 * j) / innerCount;
+                        var iSpd = randRange(82, 118);
+                        particles.push({
+                            x: x, y: y,
+                            vx: Math.cos(iAng) * iSpd,
+                            vy: Math.sin(iAng) * iSpd,
+                            drag: 0.96, gravity: 72,
+                            alpha: 1, decay: randRange(0.66, 0.92),
+                            size: randRange(1.8, 2.7),
+                            color: palette[1],
+                            trail: [], twinkle: true, crackle: false
+                        });
+                    }
+                } else if (style === "willow") {
+                    var wCount = 54;
+                    for (var w = 0; w < wCount; w++) {
+                        var wAng = (Math.PI * 2 * w) / wCount + randRange(-0.08, 0.08);
+                        var wSpd = randRange(70, 210);
+                        particles.push({
+                            x: x, y: y,
+                            vx: Math.cos(wAng) * wSpd,
+                            vy: Math.sin(wAng) * wSpd,
+                            drag: 0.955, gravity: 132,
+                            alpha: 1, decay: randRange(0.36, 0.56),
+                            size: randRange(1.9, 2.9),
+                            color: w % 4 === 0 ? "#fff6d6" : "#ffcf66",
+                            trail: [], twinkle: w % 2 === 0, crackle: false
+                        });
+                    }
+                } else if (style === "palm") {
+                    var palmArms = 10;
+                    for (var p = 0; p < palmArms; p++) {
+                        var baseAng = (Math.PI * 2 * p) / palmArms + randRange(-0.1, 0.1);
+                        for (var seg = 0; seg < 4; seg++) {
+                            var pSpd = 125 + seg * 32 + randRange(-12, 12);
+                            particles.push({
+                                x: x, y: y,
+                                vx: Math.cos(baseAng) * pSpd,
+                                vy: Math.sin(baseAng) * pSpd,
+                                drag: 0.958, gravity: 112,
+                                alpha: 1, decay: randRange(0.5, 0.72),
+                                size: randRange(2.4, 3.6),
+                                color: seg === 0 ? "#fff6d6" : palette[0],
+                                trail: [], twinkle: seg > 1, crackle: false
+                            });
+                        }
+                    }
+                } else if (style === "crackle") {
+                    var crCount = 46;
+                    for (var k = 0; k < crCount; k++) {
+                        var cAng = Math.random() * Math.PI * 2;
+                        var cSpd = randRange(65, 225);
+                        particles.push({
+                            x: x, y: y,
+                            vx: Math.cos(cAng) * cSpd,
+                            vy: Math.sin(cAng) * cSpd,
+                            drag: 0.955, gravity: 95,
+                            alpha: 1, decay: randRange(0.62, 0.95),
+                            size: randRange(2.0, 3.2),
+                            color: palette[k % palette.length],
+                            trail: [], twinkle: true, crackle: true
+                        });
+                    }
+                    setTimeout(function () {
+                        playCrackleCluster(x, y, 28, 0.95);
+                    }, 260);
+                } else {
+                    var chrysCount = 58;
+                    for (var m = 0; m < chrysCount; m++) {
+                        var mAng = (Math.PI * 2 * m) / chrysCount + randRange(-0.06, 0.06);
+                        var mSpd = randRange(90, 240);
+                        particles.push({
+                            x: x, y: y,
+                            vx: Math.cos(mAng) * mSpd,
+                            vy: Math.sin(mAng) * mSpd,
+                            drag: 0.96, gravity: 88,
+                            alpha: 1, decay: randRange(0.54, 0.85),
+                            size: randRange(1.9, 3.0),
+                            color: palette[m % palette.length],
+                            trail: [], twinkle: m % 2 === 0, crackle: false
+                        });
+                    }
+                }
+
+                if (style === "willow" || style === "chrysanthemum") {
+                    setTimeout(function () {
+                        playCrackleCluster(x, y, style === "willow" ? 14 : 9, style === "willow" ? 0.9 : 0.65);
+                    }, style === "willow" ? 420 : 350);
+                }
+
+                if (particles.length > maxParticles) {
+                    particles.splice(0, particles.length - maxParticles);
+                }
+            }
+
+            function spawnAnarSparks(dt) {
+                var rate = anarBoostTimer > 0 ? 52 : 16;
+                var spawnProb = rate * dt;
+                var count = Math.floor(spawnProb) + (Math.random() < (spawnProb % 1) ? 1 : 0);
+                var boostScale = anarBoostTimer > 0 ? 1.5 : 0.9;
+                var origins = [
+                    { x: 24, dir: 1 },
+                    { x: viewW - 24, dir: -1 }
+                ];
+
+                for (var s = 0; s < count; s++) {
+                    for (var o = 0; o < origins.length; o++) {
+                        if (particles.length >= maxParticles) return;
+                        var src = origins[o];
+                        var vx = src.dir * randRange(18, 92) + randRange(-24, 24);
+                        var vy = -randRange(160, 305) * boostScale;
+                        particles.push({
+                            x: src.x + randRange(-5, 5),
+                            y: viewH - 4,
+                            vx: vx,
+                            vy: vy,
+                            drag: 0.985,
+                            gravity: 310,
+                            alpha: 1,
+                            decay: randRange(1.05, 1.65),
+                            size: randRange(1.4, 2.5),
+                            color: Math.random() < 0.35 ? "#fff6d6" : (Math.random() < 0.6 ? "#f3c969" : "#5eead4"),
+                            trail: [],
+                            twinkle: true,
+                            crackle: false
+                        });
+                    }
+                }
+            }
+
+            function renderFrame(timestamp) {
+                try {
+                    if (!ctx) return;
+                    if (!lastTime) lastTime = timestamp;
+                    var dt = Math.min(0.05, (timestamp - lastTime) / 1000);
+                    lastTime = timestamp;
+                    var sec = timestamp * 0.001;
+
+                    ctx.globalCompositeOperation = "source-over";
+                    ctx.clearRect(0, 0, viewW, viewH);
+
+                    // 1. Drifting glowing bokeh lights
+                    for (var bk = 0; bk < bokeh.length; bk++) {
+                        var orb = bokeh[bk];
+                        orb.y += orb.vy * dt;
+                        orb.x += Math.sin(sec * orb.drift + orb.phase) * 9 * dt;
+                        if (orb.y < -orb.r * 2) {
+                            orb.y = viewH + orb.r;
+                            orb.x = Math.random() * viewW;
+                        }
+                        ctx.fillStyle = orb.color + orb.alpha.toFixed(3) + ")";
+                        ctx.beginPath();
+                        ctx.arc(orb.x, orb.y, orb.r, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    // 2. Twinkling stars
+                    for (var st = 0; st < stars.length; st++) {
+                        var star = stars[st];
+                        var tw = 0.3 + 0.58 * (0.5 + 0.5 * Math.sin(sec * star.speed + star.phase));
+                        ctx.fillStyle = "rgba(255, 248, 224, " + tw.toFixed(3) + ")";
+                        ctx.beginPath();
+                        ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    // 3. Fluttering metallic confetti ribbons
+                    for (var cf = confetti.length - 1; cf >= 0; cf--) {
+                        var c = confetti[cf];
+                        c.life += dt;
+                        if (c.life >= c.maxLife || c.y > viewH + 24) {
+                            confetti.splice(cf, 1);
+                            continue;
+                        }
+                        c.vx *= Math.pow(0.96, dt * 60);
+                        c.vy = c.vy * Math.pow(0.97, dt * 60) + 175 * dt;
+                        c.x += (c.vx + Math.sin(sec * c.swaySpeed + c.swayPhase) * 32) * dt;
+                        c.y += c.vy * dt;
+                        c.rot += c.rotSpeed * dt;
+                        c.alpha = Math.max(0, 1 - Math.max(0, c.life - c.maxLife * 0.65) / (c.maxLife * 0.35));
+
+                        ctx.save();
+                        ctx.translate(c.x, c.y);
+                        ctx.rotate(c.rot);
+                        ctx.globalAlpha = c.alpha * 0.92;
+                        ctx.fillStyle = c.color;
+                        var flip = Math.max(0.22, Math.abs(Math.cos(sec * 6 + c.swayPhase)));
+                        ctx.fillRect(-c.w * 0.5, -c.h * 0.5 * flip, c.w, c.h * flip);
+                        ctx.restore();
+                    }
+                    ctx.globalAlpha = 1;
+
+                    // 4. Ambient fireworks pacing & corner Anar fountains
+                    autoRocketTimer -= dt;
+                    if (autoRocketTimer <= 0) {
+                        launchRocket();
+                        autoRocketTimer = randRange(1.85, 3.3);
+                    }
+                    if (anarBoostTimer > 0) {
+                        anarBoostTimer = Math.max(0, anarBoostTimer - dt);
+                        updateAnarFizz(dt);
+                    }
+                    spawnAnarSparks(dt);
+
+                    // 5. Smoke rings
+                    for (var sr = smokeRings.length - 1; sr >= 0; sr--) {
+                        var ring = smokeRings[sr];
+                        ring.radius += (ring.maxRadius - ring.radius) * Math.min(1, dt * 3.8);
+                        ring.alpha -= dt * 0.24;
+                        if (ring.alpha <= 0.01) {
+                            smokeRings.splice(sr, 1);
+                            continue;
+                        }
+                        ctx.strokeStyle = "rgba(255, 240, 200, " + (ring.alpha * 0.42).toFixed(3) + ")";
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.arc(ring.x, ring.y, ring.radius, 0, Math.PI * 2);
+                        ctx.stroke();
+                    }
+
+                    // 6. Additive glow pass for flashes, rockets & sparks
+                    ctx.globalCompositeOperation = "lighter";
+
+                    for (var fl = flashes.length - 1; fl >= 0; fl--) {
+                        var f = flashes[fl];
+                        f.alpha -= dt * 1.4;
+                        if (f.alpha <= 0.01) {
+                            flashes.splice(fl, 1);
+                            continue;
+                        }
+                        var grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.radius);
+                        grad.addColorStop(0, f.color);
+                        grad.addColorStop(1, "rgba(0,0,0,0)");
+                        ctx.globalAlpha = f.alpha;
+                        ctx.fillStyle = grad;
+                        ctx.beginPath();
+                        ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.globalAlpha = 1;
+
+                    for (var r = rockets.length - 1; r >= 0; r--) {
+                        var rk = rockets[r];
+                        rk.trail.push({ x: rk.x, y: rk.y });
+                        if (rk.trail.length > 9) rk.trail.shift();
+
+                        rk.x += rk.vx * dt;
+                        rk.y += rk.vy * dt;
+                        rk.vy += 45 * dt;
+
+                        if (rk.trail.length > 1) {
+                            ctx.strokeStyle = "rgba(255, 232, 165, 0.78)";
+                            ctx.lineWidth = 2.2;
+                            ctx.beginPath();
+                            ctx.moveTo(rk.trail[0].x, rk.trail[0].y);
+                            for (var ti = 1; ti < rk.trail.length; ti++) {
+                                ctx.lineTo(rk.trail[ti].x, rk.trail[ti].y);
+                            }
+                            ctx.stroke();
+                        }
+
+                        ctx.fillStyle = "#fff8dc";
+                        ctx.beginPath();
+                        ctx.arc(rk.x, rk.y, 2.7, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        if (rk.y <= rk.targetY || rk.vy >= -12) {
+                            rockets.splice(r, 1);
+                            explodeRocket(rk);
+                        }
+                    }
+
+                    for (var p = particles.length - 1; p >= 0; p--) {
+                        var pt = particles[p];
+                        pt.trail.push({ x: pt.x, y: pt.y });
+                        if (pt.trail.length > 5) pt.trail.shift();
+
+                        var damp = Math.pow(pt.drag, dt * 60);
+                        pt.vx *= damp;
+                        pt.vy = pt.vy * damp + pt.gravity * dt;
+                        pt.x += pt.vx * dt;
+                        pt.y += pt.vy * dt;
+                        pt.alpha -= pt.decay * dt;
+
+                        if (pt.alpha <= 0.02 || pt.y > viewH + 20) {
+                            if (pt.crackle && Math.random() < 0.25 && particles.length < maxParticles - 6) {
+                                for (var sp = 0; sp < 3; sp++) {
+                                    var sa = Math.random() * Math.PI * 2;
+                                    var ss = randRange(25, 65);
+                                    particles.push({
+                                        x: pt.x, y: pt.y,
+                                        vx: Math.cos(sa) * ss,
+                                        vy: Math.sin(sa) * ss,
+                                        drag: 0.92, gravity: 90,
+                                        alpha: 0.9, decay: randRange(2.2, 3.2),
+                                        size: 1.5, color: "#fff5cc",
+                                        trail: [], twinkle: true, crackle: false
+                                    });
+                                }
+                            }
+                            particles.splice(p, 1);
+                            continue;
+                        }
+
+                        var drawAlpha = pt.alpha;
+                        if (pt.twinkle && Math.random() < 0.24) {
+                            drawAlpha *= 0.45;
+                        }
+
+                        if (pt.trail.length > 1) {
+                            ctx.globalAlpha = drawAlpha * 0.65;
+                            ctx.strokeStyle = pt.color;
+                            ctx.lineWidth = Math.max(0.8, pt.size * 0.72);
+                            ctx.beginPath();
+                            ctx.moveTo(pt.trail[0].x, pt.trail[0].y);
+                            for (var ptIdx = 1; ptIdx < pt.trail.length; ptIdx++) {
+                                ctx.lineTo(pt.trail[ptIdx].x, pt.trail[ptIdx].y);
+                            }
+                            ctx.stroke();
+                        }
+
+                        ctx.globalAlpha = drawAlpha;
+                        ctx.fillStyle = pt.color;
+                        ctx.beginPath();
+                        ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    ctx.globalAlpha = 1;
+                    ctx.globalCompositeOperation = "source-over";
+                } catch (e) {}
+                window.requestAnimationFrame(renderFrame);
+            }
+
+            // =============================================================
+            // 5. INTERACTIVE COUNTDOWN, WISH TILES, BLESSING & MODAL
+            // =============================================================
+            function triggerOrbPulse() {
+                if (!launchOrbBtn) return;
+                launchOrbBtn.classList.remove("counting");
+                void launchOrbBtn.offsetWidth;
+                launchOrbBtn.classList.add("counting");
+            }
+
+            function startCelebrationCountdown() {
+                if (countdownActive || (stage && stage.classList.contains("is-open"))) return;
+                countdownActive = true;
+                if (soundEnabled) ensureAudio();
+                if (openWishBtn) openWishBtn.style.opacity = "0.65";
+
+                var steps = [
+                    { text: "3", cap: "Ready...", freq: 523.25 },
+                    { text: "2", cap: "Get Set...", freq: 659.25 },
+                    { text: "1", cap: "Cheers!", freq: 783.99 }
+                ];
+                var idx = 0;
+
+                function runStep() {
+                    if (idx < steps.length) {
+                        var s = steps[idx];
+                        if (orbDisplay) {
+                            orbDisplay.textContent = s.text;
+                            orbDisplay.classList.add("big-num");
+                        }
+                        if (orbCaption) orbCaption.textContent = s.cap;
+                        triggerOrbPulse();
+                        playSparkChime(s.freq, 0.34);
+                        launchRocket(randRange(viewW * 0.2, viewW * 0.8), randRange(viewH * 0.14, viewH * 0.36));
+                        idx++;
+                        setTimeout(runStep, 420);
+                    } else {
+                        // Reveal the team celebration bento card!
+                        countdownActive = false;
+                        playSparkChime(1046.5, 0.55);
+                        if (stage) stage.classList.add("is-open");
+                        launchSalvo(12, 4.8);
+                        spawnConfettiBurst(viewW * 0.5, viewH * 0.35, 95);
+                        if (openWishBtn) openWishBtn.style.opacity = "1";
+                    }
+                }
+                runStep();
+            }
+
+            if (launchOrbBtn) launchOrbBtn.addEventListener("click", startCelebrationCountdown);
+            if (openWishBtn) openWishBtn.addEventListener("click", startCelebrationCountdown);
+
+            // Team Wish Tiles: each launches a color-matched burst + chime
+            for (var wt = 0; wt < wishTiles.length; wt++) {
+                (function (tile) {
+                    tile.addEventListener("click", function () {
+                        if (soundEnabled) ensureAudio();
+                        for (var k = 0; k < wishTiles.length; k++) {
+                            wishTiles[k].classList.remove("is-active");
+                        }
+                        tile.classList.add("is-active");
+                        var note = tile.getAttribute("data-note");
+                        if (tileNote && note) {
+                            tileNote.textContent = note;
+                        }
+                        var palIdx = parseInt(tile.getAttribute("data-palette") || "0", 10);
+                        playSparkChime(740 + palIdx * 55, 0.32);
+                        launchRocket(randRange(viewW * 0.18, viewW * 0.82), randRange(viewH * 0.14, viewH * 0.35), "starburst", palIdx);
+                        spawnConfettiBurst(viewW * 0.5, viewH * 0.36, 36);
+                    });
+                })(wishTiles[wt]);
+            }
+
+            // Interactive "Pick Your 2027 Blessing" randomizer
+            if (pickBlessingBtn) {
+                pickBlessingBtn.addEventListener("click", function () {
+                    if (soundEnabled) ensureAudio();
+                    var nextIdx = Math.floor(Math.random() * STAFF_BLESSINGS.length);
+                    if (nextIdx === lastBlessingIdx && STAFF_BLESSINGS.length > 1) {
+                        nextIdx = (nextIdx + 1) % STAFF_BLESSINGS.length;
+                    }
+                    lastBlessingIdx = nextIdx;
+                    if (blessingText) blessingText.textContent = STAFF_BLESSINGS[nextIdx];
+                    playSparkChime(880, 0.38);
+                    spawnConfettiBurst(viewW * 0.5, viewH * 0.52, 42);
+                    launchRocket(randRange(viewW * 0.22, viewW * 0.78), randRange(viewH * 0.14, viewH * 0.32), "chrysanthemum");
+                });
+            }
+
+            // Card action buttons
+            if (fireworksBtn) {
+                fireworksBtn.addEventListener("click", function () {
+                    if (soundEnabled) ensureAudio();
+                    launchSalvo(10, 4.5);
+                });
+            }
+
+            if (confettiBtn) {
+                confettiBtn.addEventListener("click", function () {
+                    if (soundEnabled) ensureAudio();
+                    spawnConfettiBurst(viewW * 0.28, viewH * 0.32, 50);
+                    spawnConfettiBurst(viewW * 0.72, viewH * 0.32, 50);
+                    playCrackleCluster(viewW * 0.5, viewH * 0.34, 14, 0.52);
+                    playSparkChime(987.77, 0.42);
+                });
+            }
+
+            // Tap or click anywhere on open sky to launch a firecracker
+            document.addEventListener("click", function (ev) {
+                if (ev.target && typeof ev.target.closest === "function") {
+                    if (ev.target.closest("button, a, input, textarea, .modal-card, .wish-card, .orb-container, .top-bar, .personalize-fab")) {
+                        return;
+                    }
+                }
+                if (soundEnabled) ensureAudio();
+                launchRocket(ev.clientX, Math.min(viewH * 0.58, ev.clientY));
+                anarBoostTimer = Math.max(anarBoostTimer, 1.4);
+            });
+
+            // Modal controls
+            function openModal() {
+                applyConfigToUI();
+                if (personalizeModal) personalizeModal.classList.add("is-visible");
+            }
+
+            function closeModal() {
+                if (personalizeModal) personalizeModal.classList.remove("is-visible");
+            }
+
+            if (personalizeBtn) personalizeBtn.addEventListener("click", openModal);
+            if (closeModalBtn) closeModalBtn.addEventListener("click", closeModal);
+            if (personalizeModal) {
+                personalizeModal.addEventListener("click", function (ev) {
+                    if (ev.target === personalizeModal) closeModal();
+                });
+            }
+            document.addEventListener("keydown", function (ev) {
+                if (ev.key === "Escape") closeModal();
+            });
+
+            if (saveConfigBtn) {
+                saveConfigBtn.addEventListener("click", function () {
+                    config = readConfigFromInputs();
+                    applyConfigToUI();
+                    closeModal();
+                    launchSalvo(4, 2.2);
+                    spawnConfettiBurst(viewW * 0.5, viewH * 0.34, 48);
+                    showToast("Staff greeting updated! Ready to share.");
+                });
+            }
+
+            if (copyLinkBtn) {
+                copyLinkBtn.addEventListener("click", function () {
+                    config = readConfigFromInputs();
+                    applyConfigToUI();
+                    var url = buildShareUrl(config);
+                    if (copyTextSafely(url)) {
+                        showToast("Shareable link copied!");
+                    } else {
+                        showToast("Host this HTML file first to copy a public link.");
+                    }
+                });
+            }
+
+            if (whatsappShareBtn) {
+                whatsappShareBtn.addEventListener("click", function () {
+                    config = readConfigFromInputs();
+                    applyConfigToUI();
+                    var text = "Happy New Year 2027, " + config.envelopeTo + "! \uD83C\uDF89\u2728\n" + config.msg + "\n\n\u2014 " + config.from;
+                    var isHttp = /^https?:/i.test(window.location.href);
+                    if (isHttp) {
+                        text += "\n\nOpen your team celebration: " + buildShareUrl(config);
+                    }
+                    var waUrl = "https://wa.me/?text=" + encodeURIComponent(text);
+                    window.open(waUrl, "_blank", "noopener,noreferrer");
+                });
+            }
+
+            if (downloadHtmlBtn) {
+                downloadHtmlBtn.addEventListener("click", function () {
+                    config = readConfigFromInputs();
+                    applyConfigToUI();
+                    downloadStandaloneHtml(config);
+                });
+            }
+
+            // =============================================================
+            // 6. BOOT ON WINDOW LOAD (WITH READY-STATE FALLBACK)
+            // =============================================================
+            var started = false;
+            function bootApp() {
+                if (started) return;
+                started = true;
+                resizeCanvas();
+                window.addEventListener("resize", resizeCanvas);
+                // Opening celebration salvo + welcome confetti
+                setTimeout(function () {
+                    launchSalvo(5, 3.8);
+                    spawnConfettiBurst(viewW * 0.5, viewH * 0.25, 48);
+                }, 180);
+                window.requestAnimationFrame(renderFrame);
+            }
+
+            if (document.readyState === "complete") {
+                bootApp();
+            } else {
+                window.addEventListener("load", bootApp);
+            }
+        })();
+    </script>
+</body>
+</html>
